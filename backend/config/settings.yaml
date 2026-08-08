@@ -1,0 +1,38 @@
+app:
+  name: "Polymarket BTC 5m Bot"
+  mode: "paper"  # paper | live
+  log_level: "INFO"
+
+polymarket:
+  clob_host: "https://clob.polymarket.com"
+  gamma_host: "https://gamma-api.polymarket.com"
+  data_host: "https://data-api.polymarket.com"
+  chain_id: 137
+  market_slug_pattern: "bitcoin-up-or-down-5m"
+
+price_feed:
+  primary: "binance"
+  binance_ws: "wss://stream.binance.com:9443/ws/btcusdt@trade"
+
+strategy:
+  min_edge: 0.06
+  no_entry_before_close_s: 45
+  vol_threshold: 0.0008
+  max_trades_per_window: 1
+
+risk:
+  kelly_fraction: 0.25
+  max_position_usdc: 50
+  max_daily_loss_usdc: 100
+  max_drawdown_pct: 0.20
+  max_open_positions: 2
+
+execution:
+  order_type: "limit"
+  limit_offset_cents: 0.01
+  max_slippage_cents: 0.03
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["*"]
